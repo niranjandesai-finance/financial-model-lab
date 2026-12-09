@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Financial Model Lab — Niranjan Desai</title>
+<meta name="description" content="Enter any public stock ticker and get an automated DCF valuation, key ratios, and real-time news sentiment — built on a real Python backend. Educational project, not investment advice." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M20 70 L40 40 L55 55 L80 25' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="disclaimer-bar" role="note">
+  <span class="disclaimer-icon" aria-hidden="true">&#127891;</span>
+  <span>Educational project only &mdash; not investment advice. Data can be delayed, incomplete, or wrong. Always do your own research.</span>
+</div>
+
+<header class="app-header">
+  <a class="brand" href="https://nnd1106.github.io/">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="brand-text">Niranjan Desai</span>
+  </a>
+  <a class="header-back" href="https://nnd1106.github.io/#finance">&larr; All projects</a>
+</header>
+
+<main id="main-content">
+
+  <section class="hero">
+    <p class="eyebrow">Finance &amp; Valuation &middot; Live Tool</p>
+    <h1>Financial Model Lab</h1>
+    <p class="tagline">
+      Type a ticker. A private backend pulls real financial statements, builds a
+      full DCF valuation with bull/base/bear scenarios, and reads sentiment from
+      recent news &mdash; in a few seconds.
+    </p>
+
+    <ol class="how-it-works" aria-label="How this tool works">
+      <li>
+        <span class="step-num">1</span>
+        <span class="step-label">Enter a ticker</span>
+        <span class="step-detail">e.g. AAPL, MSFT, RELIANCE.NS</span>
+      </li>
+      <li class="how-arrow" aria-hidden="true">&rarr;</li>
+      <li>
+        <span class="step-num">2</span>
+        <span class="step-label">Backend builds the model</span>
+        <span class="step-detail">real statements, live DCF math</span>
+      </li>
+      <li class="how-arrow" aria-hidden="true">&rarr;</li>
+      <li>
+        <span class="step-num">3</span>
+        <span class="step-label">Review the results</span>
+        <span class="step-detail">valuation, ratios, sentiment</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="lab-card" aria-label="Run the model">
+    <form id="lab-form" autocomplete="off">
+      <div class="field-row">
+        <label for="ticker-input" class="field-label">Stock ticker</label>
+        <div class="ticker-input-wrap">
+          <input
+            id="ticker-input"
+            name="ticker"
+            type="text"
+            placeholder="AAPL"
+            maxlength="15"
+            spellcheck="false"
+            autocapitalize="characters"
+            required
+          />
+          <button type="submit" class="btn primary run-btn" id="run-btn">
+            <span class="btn-label">Run model</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="field-hint" id="ticker-hint">Works for most global and Indian (.NS / .BO) tickers.</p>
+      </div>
+
+      <details class="advanced-toggle">
+        <summary>Use your own FinancialModelingPrep.com API key (optional)</summary>
+        <div class="advanced-body">
+          <p class="advanced-note">
+            <span class="shield-icon" aria-hidden="true">&#128274;</span>
+            Leave this blank and the tool runs on free public data automatically.
+            If you paste your own key, it is sent straight to the backend for this
+            one request, used once, and <strong>never stored, logged, written to disk,
+            or shared with anyone</strong> &mdash; it lives only in your browser tab and is
+            gone when you close or refresh the page.
+          </p>
+          <label for="fmp-key-input" class="field-label small">Your FMP API key</label>
+          <input
+            id="fmp-key-input"
+            name="fmpKey"
+            type="password"
+            placeholder="Optional &mdash; paste your key here"
+            autocomplete="off"
+          />
+          <a class="get-key-link" href="https://site.financialmodelingprep.com/developer/docs" target="_blank" rel="noopener">
+            Get a free API key from financialmodelingprep.com &rarr;
+          </a>
+        </div>
+      </details>
+    </form>
+
+    <div class="status-line" id="status-line" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="results" id="results" hidden>
+
+    <div class="snapshot-card" id="snapshot-card">
+      <div class="snapshot-head">
+        <h2 id="snapshot-name">&mdash;</h2>
+        <span class="snapshot-ticker" id="snapshot-ticker"></span>
+      </div>
+      <div class="snapshot-stats" id="snapshot-stats"></div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Result sections">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="valuation">Valuation Model</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ratios">Key Ratios</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="sentiment">News Sentiment</button>
+    </nav>
+
+    <div class="tab-panel active" id="panel-valuation" role="tabpanel">
+      <div class="panel-grid">
+        <div class="panel-main">
+          <h3>Bear / Base / Bull intrinsic value</h3>
+          <p class="panel-explainer">
+            A 2-stage discounted cash flow: the model projects 5 years of free cash
+            flow, discounts it back at the estimated cost of capital (WACC), adds a
+            terminal value, and divides by shares outstanding. The three bars below
+            flex the growth and discount rate assumptions to show a realistic range,
+            not a single false-precision number.
+          </p>
+          <div class="chart-wrap">
+            <canvas id="valuation-chart" height="220"></canvas>
+          </div>
+        </div>
+        <div class="panel-side">
+          <h4>Assumptions used</h4>
+          <dl class="assumption-list" id="assumption-list"></dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-ratios" role="tabpanel" hidden>
+      <h3>Key ratios</h3>
+      <p class="panel-explainer">Pulled directly from the company's latest reported financials.</p>
+      <div class="ratio-grid" id="ratio-grid"></div>
+    </div>
+
+    <div class="tab-panel" id="panel-sentiment" role="tabpanel" hidden>
+      <div class="panel-grid">
+        <div class="panel-side gauge-side">
+          <h3>Aggregate sentiment</h3>
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 220 130" class="gauge-svg" id="gauge-svg" role="img" aria-label="Sentiment gauge">
+              <path d="M20 110 A90 90 0 0 1 200 110" class="gauge-track" />
+              <path d="M20 110 A90 90 0 0 1 200 110" class="gauge-fill" id="gauge-fill" />
+              <circle id="gauge-needle" cx="110" cy="110" r="6" />
+            </svg>
+            <div class="gauge-label" id="gauge-label">&mdash;</div>
+          </div>
+        </div>
+        <div class="panel-main">
+          <h3>Recent headlines</h3>
+          <p class="panel-explainer">Scored by a lightweight sentiment model reading each headline's tone &mdash; a signal, not a forecast.</p>
+          <ul class="headline-list" id="headline-list"></ul>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="error-card" id="error-card" hidden>
+    <p id="error-message"></p>
+  </section>
+
+</main>
+
+<footer class="footer-note">
+  <p class="footer-disclaimer">
+    Financial Model Lab is an educational portfolio project. It is not a
+    research report, a recommendation, or investment advice of any kind.
+    Figures are generated automatically from public data and simplified
+    assumptions, may be delayed or inaccurate, and should never be the sole
+    basis for a financial decision. Always verify independently and consult
+    a licensed advisor before investing.
+  </p>
+  <span class="footer-links">
+    <a href="https://nnd1106.github.io/">Back to portfolio</a>
+    <a href="https://github.com/Nnd1106" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:mr.niranjandesai@gmail.com">Email</a>
+  </span>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
