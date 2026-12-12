@@ -257,7 +257,7 @@ function renderValuation(model) {
 
   const ctx = el("valuation-chart");
   const currentPriceLine = model.current_price
-    ? { type: "line", label: "Current price", data: labels.map(() => model.current_price), borderColor: "#ffb347", borderDash: [6, 4], pointRadius: 0, borderWidth: 2 }
+    ? { type: "line", label: "Current price", data: labels.map(() => model.current_price), borderColor: "#874900", borderDash: [6, 4], pointRadius: 0, borderWidth: 2 }
     : null;
 
   const datasets = [
@@ -265,7 +265,7 @@ function renderValuation(model) {
       type: "bar",
       label: "Intrinsic value / share",
       data: values,
-      backgroundColor: ["rgba(255, 92, 115, 0.55)", "rgba(0, 240, 255, 0.55)", "rgba(46, 204, 113, 0.55)"],
+      backgroundColor: ["rgba(255, 92, 115, 0.55)", "rgba(34,93,180, 0.6)", "rgba(46, 204, 113, 0.55)"],
       borderRadius: 8,
       borderSkipped: false,
     },
@@ -279,7 +279,7 @@ function renderValuation(model) {
     options: {
       responsive: true,
       plugins: {
-        legend: { labels: { color: "#9fb0c3" } },
+        legend: { labels: { color: "#425557" } },
         tooltip: {
           callbacks: {
             label: (c) => `${c.dataset.label}: ${fmtCurrency(c.raw, model.currency)}`,
@@ -287,8 +287,8 @@ function renderValuation(model) {
         },
       },
       scales: {
-        x: { ticks: { color: "#9fb0c3" }, grid: { color: "rgba(255,255,255,0.05)" } },
-        y: { ticks: { color: "#9fb0c3" }, grid: { color: "rgba(255,255,255,0.05)" } },
+        x: { ticks: { color: "#425557" }, grid: { color: "rgba(39,64,59,0.05)" } },
+        y: { ticks: { color: "#425557" }, grid: { color: "rgba(39,64,59,0.05)" } },
       },
     },
   });
@@ -380,9 +380,9 @@ function updateGauge(score, label) {
   const dashLength = 251.2;
   const offset = dashLength * (1 - fraction);
 
-  let color = "#9fb0c3";
-  if (label === "positive") color = "#2ecc71";
-  else if (label === "negative") color = "#ff5c73";
+  let color = "#425557";
+  if (label === "positive") color = "#00653a";
+  else if (label === "negative") color = "#ae253a";
 
   fill.style.stroke = color;
   fill.style.strokeDashoffset = offset;

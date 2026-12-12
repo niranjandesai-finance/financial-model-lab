@@ -3,38 +3,35 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Financial Model Lab — Niranjan Desai</title>
-<meta name="description" content="Enter any public stock ticker and get an automated DCF valuation, key ratios, and real-time news sentiment — built on a real Python backend. Educational project, not investment advice." />
+<title>Financial Model Lab · Niranjan Desai</title>
+<meta name="description" content="Enter any public stock ticker and get an automated DCF valuation, key ratios, and real-time news sentiment · built on a real Python backend. Educational project, not investment advice." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M20 70 L40 40 L55 55 L80 25' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/style.css" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <div class="disclaimer-bar" role="note">
   <span class="disclaimer-icon" aria-hidden="true">&#127891;</span>
-  <span>Educational project only &mdash; not investment advice. Data can be delayed, incomplete, or wrong. Always do your own research.</span>
+  <span>Educational project only · not investment advice. Data can be delayed, incomplete, or wrong. Always do your own research.</span>
 </div>
 
 <header class="app-header">
-  <a class="brand" href="https://nnd1106.github.io/">
+  <a class="brand" href="/">
     <span class="dot" aria-hidden="true"></span>
     <span class="brand-text">Niranjan Desai</span>
   </a>
-  <a class="header-back" href="https://nnd1106.github.io/#finance">&larr; All projects</a>
+  <a class="header-back" href="/#finance">&larr; All projects</a>
 </header>
 
 <main id="main-content">
 
   <section class="hero">
-    <p class="eyebrow">Finance &amp; Valuation &middot; Live Tool</p>
+    <p class="eyebrow">Equity research</p>
     <h1>Financial Model Lab</h1>
-    <p class="tagline">
-      Type a ticker. A private backend pulls real financial statements, builds a
-      full DCF valuation with bull/base/bear scenarios, and reads sentiment from
-      recent news &mdash; in a few seconds.
-    </p>
+    <p class="tagline">Enter a ticker to compare bear, base and bull valuations using company financials. See the ratios behind the model and how recent news affects the sentiment score.</p>
 
     <ol class="how-it-works" aria-label="How this tool works">
       <li>
@@ -45,13 +42,13 @@
       <li class="how-arrow" aria-hidden="true">&rarr;</li>
       <li>
         <span class="step-num">2</span>
-        <span class="step-label">Backend builds the model</span>
-        <span class="step-detail">real statements, live DCF math</span>
+        <span class="step-label">Review the model</span>
+        <span class="step-detail">DCF based on company filings</span>
       </li>
       <li class="how-arrow" aria-hidden="true">&rarr;</li>
       <li>
         <span class="step-num">3</span>
-        <span class="step-label">Review the results</span>
+        <span class="step-label">Compare scenarios</span>
         <span class="step-detail">valuation, ratios, sentiment</span>
       </li>
     </ol>
@@ -88,7 +85,7 @@
             Leave this blank and the tool runs on free public data automatically.
             If you paste your own key, it is sent straight to the backend for this
             one request, used once, and <strong>never stored, logged, written to disk,
-            or shared with anyone</strong> &mdash; it lives only in your browser tab and is
+            or shared with anyone</strong> · it lives only in your browser tab and is
             gone when you close or refresh the page.
           </p>
           <label for="fmp-key-input" class="field-label small">Your FMP API key</label>
@@ -96,7 +93,7 @@
             id="fmp-key-input"
             name="fmpKey"
             type="password"
-            placeholder="Optional &mdash; paste your key here"
+            placeholder="Optional · paste your key here"
             autocomplete="off"
           />
           <a class="get-key-link" href="https://site.financialmodelingprep.com/developer/docs" target="_blank" rel="noopener">
@@ -168,7 +165,7 @@
         </div>
         <div class="panel-main">
           <h3>Recent headlines</h3>
-          <p class="panel-explainer">Scored by a lightweight sentiment model reading each headline's tone &mdash; a signal, not a forecast.</p>
+          <p class="panel-explainer">Scored by a lightweight sentiment model reading each headline's tone · a signal, not a forecast.</p>
           <ul class="headline-list" id="headline-list"></ul>
         </div>
       </div>
@@ -192,7 +189,7 @@
     a licensed advisor before investing.
   </p>
   <span class="footer-links">
-    <a href="https://nnd1106.github.io/">Back to portfolio</a>
+    <a href="/">Back to portfolio</a>
     <a href="https://github.com/Nnd1106" target="_blank" rel="noopener">GitHub</a>
     <a href="mailto:mr.niranjandesai@gmail.com">Email</a>
   </span>
